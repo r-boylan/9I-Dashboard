@@ -1,11 +1,142 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Diamond Vault | MLB 9 Innings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    
+  <header class="topbar">
+    <a class="brand" href="#" id="homeLink">
+      <span class="brand-mark">DV</span>
+      <span>DIAMOND <b>VAULT</b></span>
+    </a>
+    <nav class="main-nav">
+      <button class="nav-tab active" data-page="dashboard">Dashboard</button>
+      <button class="nav-tab" data-page="registry">Player Registry</button>
+    </nav>
+    <div class="top-note">MLB 9 INNINGS PLAYER ARCHIVE</div>
+  </header>
+
+  <main>
+    <section id="dashboardPage" class="page">
+      <div class="intro">
+        <div>
+          <p class="eyebrow">TEAM PERFORMANCE</p>
+          <h1>RANKED <em id="dashboardTitleRole">LINEUP</em></h1>
+          <p class="sub">Click column headings to sort. Select a player name for weekly &amp; season stats, or View Card for card details.</p>
+        </div>
+        <div class="roster-count">
+          <strong id="rosterCount">9</strong>
+          <span id="rosterLabel">BATTERS</span>
+        </div>
+      </div>
+
+      <div class="toolbar-row">
+        <div class="role-toggle" id="roleToggle">
+          <button class="pill-btn active" data-role="Batter">BATTERS</button>
+          <button class="pill-btn" data-role="Pitcher">PITCHERS</button>
+        </div>
+        <div class="date-picker-wrap">
+          <label for="dashboardSeasonSelect">SEASON:</label>
+          <select id="dashboardSeasonSelect"></select>
+        </div>
+        <div class="date-picker-wrap">
+          <label for="dashboardDateSelect">WEEK:</label>
+          <select id="dashboardDateSelect"></select>
+        </div>
+      </div>
+
+      <div class="list-tools">
+        <label class="search">
+          <span>⌕</span>
+          <input id="dashboardSearch" placeholder="Search players...">
+        </label>
+        <div class="right-tools">
+          <label class="file-load-btn" id="manualFileWrap" title="Load Batters.csv, Pitchers.csv, or Ranked_Stats.txt">
+            LOAD DATA FILES
+            <input type="file" id="statsFileInput" accept=".txt,.tsv,.csv" multiple>
+          </label>
+          <span class="compare-hint" id="snapshotDateLabel">2026/12/13 • 2027 FIRST HALF POWER RANKINGS</span>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="player-table">
+          <thead id="dashboardHead"></thead>
+          <tbody id="playerRows"></tbody>
+        </table>
+      </div>
+
+      <div class="team-record" id="teamRecordBar"></div>
+    </section>
+
+    <section id="registryPage" class="page hidden">
+      <div class="registry-hero">
+        <p class="eyebrow">SEARCH YOUR COLLECTION</p>
+        <h1>THE PLAYER <em>REGISTRY</em></h1>
+        <p>General player and card information, separate from performance stats.</p>
+      </div>
+      <div class="registry-filters">
+        <label>Player name<input id="registrySearch" placeholder="Search player names..."></label>
+        <label>Position
+          <select id="positionFilter">
+            <option value="">All positions</option>
+            <option>Batter</option>
+            <option>Pitcher</option>
+          </select>
+        </label>
+        <label>Card type
+          <select id="cardFilter">
+            <option value="">All card types</option>
+            <option>Regular</option>
+            <option>Prime</option>
+            <option>Signature</option>
+            <option>Supreme</option>
+            <option>Legend</option>
+          </select>
+        </label>
+      </div>
+      <div class="table-wrap">
+        <table class="player-table">
+          <thead>
+            <tr>
+              <th>PLAYER</th>
+              <th>TEAM</th>
+              <th>POSITION</th>
+              <th>CARD TYPE</th>
+              <th>OVR</th>
+              <th>AVAILABILITY</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="registryRows"></tbody>
+        </table>
+      </div>
+      <p class="footnote">Registry fields that were not included in your supplied leaderboard are marked “—” or “Not entered” until you add them in the card editor.</p>
+    </section>
+
+    <section id="statsPage" class="page hidden">
+      <button class="back-button" id="statsBack">← BACK TO DASHBOARD</button>
+      <div id="statsContent"></div>
+    </section>
+
+    <section id="cardPage" class="page hidden">
+      <button class="back-button" id="cardBack">← BACK TO DASHBOARD</button>
+      <div id="cardContent"></div>
+    </section>
+  </main>
+
+  <footer>
+    <span>DIAMOND VAULT</span>
+    <span>YOUR PLAYERS. YOUR NUMBERS.</span>
+  </footer>
+
+  <script src="js/players.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>
